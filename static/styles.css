@@ -677,7 +677,7 @@ body.edge-to-edge {
   display: flex;
   align-items: center;
   gap: 8px;
-  flex-shrink: 0;
+  flex-wrap: wrap;
 }
 
 .legend-pills {
@@ -792,7 +792,7 @@ canvas#chart {
 
 @media (max-width: 1100px) {
   .vision-stations-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1637,7 +1637,7 @@ canvas#chart {
 
 @media (max-width: 600px) {
   .diagnostic-summary-grid, .scan-modal-meta-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
