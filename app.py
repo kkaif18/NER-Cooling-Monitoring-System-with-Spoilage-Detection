@@ -246,6 +246,12 @@ async def ingest_live_detect(image: UploadFile = File(...)):
 
 
 
+@app.get("/health")
+def health_check():
+    """Minimal health check endpoint for UptimeRobot to prevent Render free-tier spin-down."""
+    return {"status": "ok"}
+
+
 @app.get("/api/status")
 def status():
     return snapshot()
