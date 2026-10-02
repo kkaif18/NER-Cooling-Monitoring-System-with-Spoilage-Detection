@@ -906,7 +906,8 @@ function drawChart() {
   const ctx = canvas.getContext("2d");
   const dpr = window.devicePixelRatio || 1;
   const cssW = canvas.clientWidth || 1000;
-  const cssH = 330;
+  const isMobile = cssW < 600;
+  const cssH = isMobile ? 240 : 330;
   canvas.width = Math.round(cssW * dpr);
   canvas.height = Math.round(cssH * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -925,7 +926,12 @@ function drawChart() {
     return;
   }
 
-  const pad = { left: 56, right: 56, top: 22, bottom: 38 };
+  const pad = { 
+    left: isMobile ? 36 : 56, 
+    right: isMobile ? 36 : 56, 
+    top: 22, 
+    bottom: isMobile ? 26 : 38 
+  };
   const plotW = cssW - pad.left - pad.right;
   const plotH = cssH - pad.top - pad.bottom;
   const temps = history.map((p) => p.temperature);
@@ -972,7 +978,9 @@ function drawChart() {
   });
 
   // 3. Vertical Local Time Gridlines & Labels
-  const timeIndexes = [0, Math.floor((history.length - 1) / 4), Math.floor((history.length - 1) / 2), Math.floor((3 * (history.length - 1)) / 4), history.length - 1];
+  const timeIndexes = isMobile 
+    ? [0, Math.floor((history.length - 1) / 2), history.length - 1]
+    : [0, Math.floor((history.length - 1) / 4), Math.floor((history.length - 1) / 2), Math.floor((3 * (history.length - 1)) / 4), history.length - 1];
   ctx.fillStyle = "#86efac";
   ctx.font = "500 11px 'Space Grotesk', sans-serif";
   ctx.textAlign = "center";
