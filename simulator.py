@@ -41,6 +41,7 @@ def run(base_url: str, interval: float, alert_demo: bool):
     humidity = 86.0
     event_cool = 0
     event_humid = 0
+    points_sent = 0
     while True:
         t = time.time()
         # Overlapping slow cycles + random walk so the trace is not a repeating spike pattern
@@ -75,7 +76,11 @@ def run(base_url: str, interval: float, alert_demo: bool):
         temperature = max(1.5, min(11.5, temperature))
         humidity = max(58.0, min(96.0, humidity))
         send_reading(base_url, temperature, humidity)
-        time.sleep(interval)
+        points_sent += 1
+        if points_sent <= 60:
+            time.sleep(0.01)  # Burst first 60 points to populate graph instantly
+        else:
+            time.sleep(interval)
 
 
 def main():

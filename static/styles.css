@@ -57,6 +57,7 @@ body.edge-to-edge {
   padding: 0;
   width: 100%;
   min-height: 100vh;
+  overflow-x: hidden;
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg-page);
   background-image: 
