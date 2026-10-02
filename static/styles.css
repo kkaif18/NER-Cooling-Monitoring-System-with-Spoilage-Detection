@@ -1313,6 +1313,8 @@ canvas#chart {
 .audit-table-wrap {
   max-height: 180px;
   overflow-y: auto;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .audit-table {
@@ -1331,12 +1333,14 @@ canvas#chart {
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .audit-table td {
   padding: 8px 12px;
   border-bottom: 1px solid #f0f4f0;
   color: var(--ink-primary);
+  white-space: nowrap;
 }
 
 .audit-table tr:hover {
